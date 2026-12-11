@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>終活マイスター認定講座 公式便利ツール集</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-dark: #122540;
+      --navy-light: #eef3f9;
+      --gold: #a67c32;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #cbd5e1;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 22px 16px;
+      border-bottom: 4px solid var(--gold);
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      color: #dbe6f5;
+    }
+
+    .link-bar {
+      background: var(--navy-light);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    .link-bar a {
+      color: var(--navy);
+      font-weight: 700;
+      margin: 0 10px;
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 22px auto 64px;
+      padding: 0 16px;
+    }
+
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1 1 240px;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--navy);
+      background: var(--navy-light);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.32rem;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 12px;
+    }
+
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 1.12rem;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    h3:first-child {
+      margin-top: 0;
+    }
+
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 6px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+    }
+
+    .notice-info {
+      background: var(--navy-light);
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .q-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #f8fafc;
+    }
+
+    .q-title {
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    input[type="number"],
+    input[type="date"],
+    select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 18px;
+      padding: 11px 13px;
+      border: 2px solid #94a3b8;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.16);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-dark);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .score-box {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .score-num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .task-card {
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--gold);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .task-card.urgent {
+      border-left-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    .task-rank {
+      display: inline-block;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .task-card.urgent .task-rank {
+      background: var(--danger-text);
+    }
+
+    .window-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .window-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #f8fafc;
+    }
+
+    .window-item strong {
+      display: block;
+      color: var(--navy);
+    }
+
+    .stage-title {
+      background: var(--navy-light);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 18px 0 10px;
+    }
+
+    .deadline-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+
+    .deadline-row.done {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .deadline-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 4px;
+      flex-shrink: 0;
+      accent-color: var(--navy);
+    }
+
+    .deadline-date {
+      display: inline-block;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-right: 8px;
+    }
+
+    .deadline-badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .sim-result {
+      background: var(--navy-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+
+    .sim-result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .sim-result-row:last-child {
+      border-bottom: none;
+    }
+
+    .sim-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      max-width: 960px;
+      margin: 0 auto 40px;
+      padding: 0 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      body {
+        background: #ffffff;
+        font-size: 11pt;
+        line-height: 1.45;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        padding: 12px 14px;
+      }
+
+      .task-card,
+      .deadline-row,
+      .window-item {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>終活マイスター認定講座 公式便利ツール集</h1>
+    <p>セルフチェック診断・死後の手続き期限カレンダー・かんたん目安シミュレーター</p>
+  </header>
+
+  <div class="link-bar no-print">
+    講座関連ツール：
+    <a href="https://susumu53.github.io/shukatsu-ending-note/" target="_blank" rel="noopener">📝 公式エンディングノート</a>
+    <a href="https://susumu53.github.io/shukatsu-meister-exam/" target="_blank" rel="noopener">🎓 修了試験・修了証発行</a>
+  </div>
+
+  <main>
+    <nav class="tabs-nav no-print" aria-label="ツール切り替え">
+      <button type="button" class="tab-btn active" data-tab="1">1. 終活セルフチェック＆窓口ナビ</button>
+      <button type="button" class="tab-btn" data-tab="2">2. 死後の手続き 期限カレンダー</button>
+      <button type="button" class="tab-btn" data-tab="3">3. 終活かんたん目安シミュレーター</button>
+    </nav>
+
+    <!-- タブ1：終活セルフチェック -->
+    <section id="panel-1" class="tab-panel active">
+      <div class="card">
+        <h2>1. 終活セルフチェック＆優先度診断</h2>
+        <p style="margin-top:0;">10個の質問に答えると、いま優先して取り組むべき課題、注意すべき法改正・登記期限、目的別の公的相談窓口を自動表示します。</p>
+
+        <div class="grid-2">
+          <div class="q-block">
+            <label class="field-label" for="q1-family">Q1. ご家族の状況</label>
+            <select id="q1-family">
+              <option value="has_children">子どもがいる（同居・別居）</option>
+              <option value="couple_no_child">夫婦のみ（子どもはいない）</option>
+              <option value="single">おひとりさま（頼れる親族がいない・疎遠）</option>
+              <option value="other">親・兄弟などと同居または未定</option>
+            </select>
+          </div>
+
+          <div class="q-block">
+            <label class="field-label" for="q2-housing">Q2. 現在のお住まい</label>
+            <select id="q2-housing">
+              <option value="owned">持ち家（戸建て・マンション）</option>
+              <option value="rental">賃貸住宅</option>
+              <option value="facility">高齢者向け住宅・施設</option>
+            </select>
+          </div>
+
+          <div class="q-block">
+            <label class="field-label" for="q3-inherit-reg">Q3. 親・配偶者名義のまま未登記の実家・土地はありますか</label>
+            <select id="q3-inherit-reg">
+              <option value="yes">ある（または分からない）</option>
+              <option value="no">ない（または登記済み）</option>
+            </select>
+          </div>
+
+          <div class="q-block">
+            <label class="field-label" for="q4-addr-reg">Q4. 不動産登記の住所・氏名は最新ですか（不動産なしを含む）</label>
+            <select id="q4-addr-reg">
+              <option value="no">引っ越し・結婚等から変えていない／不明</option>
+              <option value="yes">最新である（または不動産を持っていない）</option>
+            </select>
+          </div>
+
+          <div class="q-block">
+            <label class="field-label" for="q5-note">Q5. エンディングノートの準備状況</label>
+            <select id="q5-note">
+              <option value="no">まだ作っていない／途中</option>
+              <option value="yes">作成し、保管場所も共有済み</option>
+            </select>
+          </div>
+
+          <div class="q-block">
+            <label class="field-label" for="q6-digital">Q6. デジタル遺品（スマホ・死後機能・有料サービス）の整理</label>
+            <select id="q6-digital">
+              <option value="no">まだ整理していない</option>
+              <option value="yes">一覧化・死後機能の設定済み</option>
+            </select>
+          </div>
+
+          <div class="q-block">
+            <label class="field-label" for="q7-capacity">Q7. 判断能力が低下したときの備え（任意後見・家族信託等）</label>
+            <select id="q7-capacity">
+              <option value="no">まだ検討していない</option>
+              <option value="yes">検討または契約済み</option>
+            </select>
+          </div>
+
+          <div class="q-block">
+            <label class="field-label" for="q8-will">Q8. 遺言書の準備状況</label>
+            <select id="q8-will">
+              <option value="no">まだ作っていない</option>
+              <option value="yes">公正証書や法務局保管などで作成済み</option>
+            </select>
+          </div>
+
+          <div class="q-block">
+            <label class="field-label" for="q9-acp">Q9. 人生会議（医療・介護の希望）やお墓の希望の共有</label>
+            <select id="q9-acp">
+              <option value="no">まだ家族や医療者に話していない</option>
+              <option value="yes">話し合って共有できている</option>
+            </select>
+          </div>
+
+          <div class="q-block">
+            <label class="field-label" for="q10-worry">Q10. いま特に気がかりなこと</label>
+            <select id="q10-worry">
+              <option value="none">全体を整えたい（特定の急ぎなし）</option>
+              <option value="guarantee">急な入院・身元保証・契約トラブル</option>
+              <option value="care">介護認定や施設探し</option>
+              <option value="inheritance">相続・遺言・お墓・墓じまい</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" id="run-diag-btn" class="btn btn-primary btn-block no-print">診断結果と優先タスクを見る</button>
+      </div>
+
+      <div id="diag-result-wrap" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h2 style="margin:0;">診断結果レポート</h2>
+          <button type="button" id="print-diag-btn" class="btn btn-secondary no-print">🖨️ この診断結果を印刷 / PDF保存</button>
+        </div>
+
+        <div class="score-box">
+          <div>
+            <div style="font-size:0.92rem; color:#dbe6f5;">現在の終活準備バランス</div>
+            <div id="diag-summary-text" style="font-weight:700;"></div>
+          </div>
+          <div class="score-num" id="diag-score-num">0 / 10</div>
+        </div>
+
+        <h3>今すぐ取り組むべき優先タスク TOP3</h3>
+        <div id="diag-tasks"></div>
+
+        <h3>該当する登記期限・法改正の注意点（2026年12月9日時点）</h3>
+        <div id="diag-alerts"></div>
+
+        <h3>目的別 公的相談窓口・専門家ナビ</h3>
+        <div id="diag-windows" class="window-grid"></div>
+      </div>
+    </section>
+
+    <!-- タブ2：死後の手続き 期限カレンダー -->
+    <section id="panel-2" class="tab-panel">
+      <div class="card">
+        <h2>2. 死後の手続き 期限カレンダー（第9章対応）</h2>
+        <div class="notice">
+          <strong>手続きを進める前に：</strong>死亡診断書は提出前に必ず<strong>複数枚コピー</strong>しておきましょう。また、悲しみが深く食事や睡眠がとれないときは無理に手続きを急がず、医療機関や相談窓口に相談し、家族の中で協力者を決めて進めてください。
+        </div>
+
+        <div class="grid-2 no-print" style="align-items:end; margin-bottom:16px;">
+          <div>
+            <label class="field-label" for="death-date">亡くなった日（起算日）</label>
+            <input type="date" id="death-date">
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="set-today-btn" class="btn btn-secondary">今日の日付を入れる</button>
+            <button type="button" id="print-cal-btn" class="btn btn-primary">🖨️ 期限一覧を印刷 / PDF保存</button>
+          </div>
+        </div>
+
+        <p class="notice notice-info" style="margin-bottom:14px;">
+          ※ 期限の数え始めは手続きごとに異なります（相続放棄の「3か月」は自分のために相続が始まったと知った時から等）。下のチェック状態と日付は端末内に自動保存されます。
+        </p>
+
+        <div id="calendar-list"></div>
+      </div>
+    </section>
+
+    <!-- タブ3：終活かんたん目安シミュレーター -->
+    <section id="panel-3" class="tab-panel">
+      <div class="card">
+        <h2>3. 終活かんたん目安シミュレーター（第5・7章対応）</h2>
+        <div class="notice">
+          ※ 本シミュレーターは公式テキストに基づく<strong>一般論の目安計算</strong>です。個別の税額計算や税務相談は無料であっても税理士以外は行えません（税理士法52条）。実際の申告・分割・契約では税理士・弁護士・司法書士や税務署等にご確認ください。
+        </div>
+
+        <!-- 計算1：相続税の基礎控除・生命保険非課税枠 -->
+        <h3>計算1：相続税の基礎控除と死亡保険金の非課税枠</h3>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="sim1-heirs">法定相続人の数（人）</label>
+            <input type="number" id="sim1-heirs" min="1" max="20" value="4">
+          </div>
+          <div>
+            <label class="field-label" for="sim1-estate">遺産総額の目安（万円）</label>
+            <input type="number" id="sim1-estate" min="0" step="100" value="6000">
+          </div>
+        </div>
+        <div id="sim1-out" class="sim-result"></div>
+
+        <!-- 計算2：法定相続分・遺留分の目安 -->
+        <h3>計算2：法定相続分と遺留分の目安</h3>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="sim2-spouse">配偶者の有無</label>
+            <select id="sim2-spouse">
+              <option value="yes">配偶者あり</option>
+              <option value="no">配偶者なし</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="sim2-other-type">配偶者以外の相続人（最優先順位）</label>
+            <select id="sim2-other-type">
+              <option value="child">子（または代襲相続人の孫）</option>
+              <option value="parent">直系尊属（父母など）</option>
+              <option value="sibling">兄弟姉妹（または甥・姪）</option>
+              <option value="none">配偶者のみ（他の相続人なし）</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="sim2-other-count">配偶者以外の人数（人）</label>
+            <input type="number" id="sim2-other-count" min="1" max="10" value="2">
+          </div>
+          <div>
+            <label class="field-label" for="sim2-estate">遺産の目安（万円）</label>
+            <input type="number" id="sim2-estate" min="0" step="100" value="4000">
+          </div>
+        </div>
+        <div id="sim2-out" class="sim-result"></div>
+
+        <!-- 計算3：預貯金の仮払い上限 -->
+        <h3>計算3：遺産分割前の預貯金仮払い上限（1金融機関あたり）</h3>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="sim3-balance">死亡時の預金残高（万円）</label>
+            <input type="number" id="sim3-balance" min="0" step="10" value="900">
+          </div>
+          <div>
+            <label class="field-label" for="sim3-share">あなたの法定相続分</label>
+            <select id="sim3-share">
+              <option value="1">1分の1（すべて）</option>
+              <option value="0.5" selected>2分の1</option>
+              <option value="0.3333333333">3分の1</option>
+              <option value="0.25">4分の1</option>
+              <option value="0.1666666667">6分の1</option>
+              <option value="0.125">8分の1</option>
+            </select>
+          </div>
+        </div>
+        <div id="sim3-out" class="sim-result"></div>
+
+        <!-- 計算4：施設費用の不足額試算 -->
+        <h3>計算4：住まい・施設費用の不足額試算</h3>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="sim4-pension">年金などの月収（万円）</label>
+            <input type="number" id="sim4-pension" min="0" step="1" value="15">
+          </div>
+          <div>
+            <label class="field-label" for="sim4-cost">施設の月額総額目安（万円）</label>
+            <input type="number" id="sim4-cost" min="0" step="1" value="22">
+          </div>
+          <div>
+            <label class="field-label" for="sim4-years">想定する利用年数（年）</label>
+            <input type="number" id="sim4-years" min="1" max="40" value="10">
+          </div>
+        </div>
+        <div id="sim4-out" class="sim-result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    終活マイスター認定講座 公式便利ツール集（無料公開教材）<br>
+    内容基準日：2026年12月9日 ／ 入力・チェック内容はブラウザ内のみで保持され、外部へ送信されません。
+  </footer>
+
+  <script>
+    const TOOLS_STORAGE_KEY = 'shukatsu_tools_v1';
+
+    const ALL_WINDOWS = [
+      { title: '地域包括支援センター', desc: '介護、暮らし全般、高齢者の相談窓口' },
+      { title: '社会福祉協議会', desc: '金銭管理、書類の預かり（日常生活自立支援事業）' },
+      { title: '市区町村の住宅担当・居住支援法人', desc: '住まい探し、賃貸の残置物処理の生前相談' },
+      { title: '消費者ホットライン 188', desc: '契約トラブル、強引な勧誘、解約返金トラブル' },
+      { title: '法テラス 0570-078374', desc: '費用が心配な場合の法律相談窓口' },
+      { title: '公証役場', desc: '公正証書遺言、任意後見契約、尊厳死宣言公正証書' },
+      { title: '法務局・司法書士', desc: '不動産の登記、自筆証書遺言書の保管制度' },
+      { title: '弁護士', desc: '相続人同士の争い・紛争の代理・立ち退き交渉等' },
+      { title: '税理士・税務署', desc: '相続税や準確定申告などの個別税務相談' }
+    ];
+
+    const DEADLINE_ITEMS = [
+      { id: 'd7', stage: 1, type: 'days', offset: 7, limitText: '7日以内', title: '死亡届、火葬許可申請', office: '市区町村', note: '火葬は原則として死後24時間を過ぎてから行います。' },
+      { id: 'd10', stage: 1, type: 'days', offset: 10, limitText: '10日以内', title: '厚生年金の受給停止', office: '年金事務所', note: 'マイナンバー収録者は原則不要です。' },
+      { id: 'd14', stage: 1, type: 'days', offset: 14, limitText: '14日以内', title: '国民年金の受給停止・健康保険・介護保険・世帯主変更', office: '市区町村など', note: '国民年金受給停止もマイナンバー収録者は原則不要です。' },
+      { id: 'm3', stage: 2, type: 'months', offset: 3, limitText: '3か月以内', title: '相続放棄・限定承認', office: '家庭裁判所', note: '自分のために相続が始まったと知った時から3か月以内。財産と借金（CIC・JICC・KSCの3機関等）を確認して判断します。' },
+      { id: 'm4', stage: 3, type: 'months', offset: 4, limitText: '4か月以内', title: '準確定申告', office: '税務署', note: '亡くなった方のその年の所得申告です。' },
+      { id: 'm10', stage: 3, type: 'months', offset: 10, limitText: '10か月以内', title: '相続税の申告と納付', office: '税務署', note: '配偶者の税額軽減で税額が0円になる場合でも申告が必要です。' },
+      { id: 'y1', stage: 3, type: 'months', offset: 12, limitText: '1年以内', title: '遺留分侵害額請求', office: '相手方', note: '相続と侵害を知った時から1年（相続開始から10年）が期限です。' },
+      { id: 'y2', stage: 3, type: 'months', offset: 24, limitText: '2年以内', title: '葬祭費・埋葬料、高額療養費の請求', office: '加入していた医療保険', note: '市区町村の国保や後期高齢者医療、勤務先の健保などへ請求します。' },
+      { id: 'y3', stage: 3, type: 'months', offset: 36, limitText: '3年以内', title: '死亡保険金の請求、相続登記', office: '保険会社、法務局', note: '相続登記は取得を知った日から3年以内（過去分は2027年3月31日まで）。' },
+      { id: 'y5', stage: 3, type: 'months', offset: 60, limitText: '5年以内', title: '未支給年金、遺族年金の請求', office: '年金事務所', note: '遺族厚生年金は2028年4月から段階的な見直しが予定されています。' }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+
+    function loadToolState() {
+      try {
+        const raw = localStorage.getItem(TOOLS_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : { deathDate: '', checks: {} };
+      } catch {
+        return { deathDate: '', checks: {} };
+      }
+    }
+
+    function saveToolState(st) {
+      try {
+        localStorage.setItem(TOOLS_STORAGE_KEY, JSON.stringify(st));
+      } catch {}
+    }
+
+    let toolState = loadToolState();
+
+    // タブ切替
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${id}`));
+      });
+    });
+
+    // タブ1：セルフチェック診断
+    function runDiagnosis() {
+      const a = {
+        family: $('q1-family').value,
+        housing: $('q2-housing').value,
+        inheritReg: $('q3-inherit-reg').value,
+        addrReg: $('q4-addr-reg').value,
+        note: $('q5-note').value,
+        digital: $('q6-digital').value,
+        capacity: $('q7-capacity').value,
+        will: $('q8-will').value,
+        acp: $('q9-acp').value,
+        worry: $('q10-worry').value
+      };
+
+      let score = 0;
+      if (a.family !== 'single' || a.note === 'yes') score += 1;
+      if (a.housing !== 'rental' || a.capacity === 'yes' || a.note === 'yes') score += 1;
+      if (a.inheritReg === 'no') score += 1;
+      if (a.addrReg === 'yes') score += 1;
+      if (a.note === 'yes') score += 1;
+      if (a.digital === 'yes') score += 1;
+      if (a.capacity === 'yes') score += 1;
+      if (a.will === 'yes') score += 1;
+      if (a.acp === 'yes') score += 1;
+      if (a.worry === 'none') score += 1;
+
+      const tasks = [];
+
+      if (a.inheritReg === 'yes') {
+        tasks.push({
+          priority: 100,
+          urgent: true,
+          title: '未登記不動産の確認と相続登記（2027年3月31日期限）',
+          body: '固定資産税納税通知書や法務局の「所有不動産記録証明書」で名義を確認し、司法書士へ相談しましょう。遺産分割が間に合わない場合は「相続人申告登記」で当面の義務を果たせます（正当な理由なく怠ると10万円以下の過料）。'
+        });
+      }
+
+      if (a.family === 'single') {
+        tasks.push({
+          priority: 95,
+          urgent: true,
+          title: 'おひとりさまの緊急連絡・任意後見＋死後事務の備え',
+          body: 'まず緊急連絡カードを作成して財布と自宅に備えましょう。また死後事務委任契約だけでは死亡届を出せないため（戸籍法87条）、任意後見契約（任意後見受任者）と公正証書遺言の組み合わせを検討します。賃貸の場合は居住支援法人に残置物処理を相談できます。'
+        });
+      }
+
+      if (a.family === 'couple_no_child' && a.will === 'no') {
+        tasks.push({
+          priority: 92,
+          urgent: true,
+          title: '子のいない夫婦の遺言書準備（配偶者を守る備え）',
+          body: '子がおらず親も他界している場合、配偶者だけでなく兄弟姉妹（または甥・姪）も法定相続人になります。兄弟姉妹には遺留分がないため、遺言書を作っておくことで配偶者に財産を残しやすくなります。'
+        });
+      }
+
+      if (a.worry === 'guarantee') {
+        tasks.push({
+          priority: 90,
+          urgent: true,
+          title: '身元保証・終身サポート契約の即決回避と確認',
+          body: '「今日中に契約しないと入所できない」と急かされても即決せず、重要事項説明書を比較しましょう。預託金の分別管理や解約返金条件、寄付が条件になっていないかを確認し、不安なときは消費者ホットライン（188）へ相談してください。'
+        });
+      }
+
+      if (a.addrReg === 'no') {
+        tasks.push({
+          priority: 85,
+          urgent: false,
+          title: '住所・氏名変更登記の確認（2028年3月31日期限）',
+          body: '変更日から2年以内（過去分は2028年3月31日まで）に登記が必要です（5万円以下の過料）。「検索用情報の申出」を利用すると法務局が職権で変更する仕組みも使えます。'
+        });
+      }
+
+      if (a.note === 'no') {
+        tasks.push({
+          priority: 80,
+          urgent: false,
+          title: 'エンディングノートを「2項目」から書き始める',
+          body: '最初から全部埋める必要はありません。まずは「緊急連絡先」と「かかりつけ医」の2つから書き、毎年の誕生日に15分で見直す習慣をつけましょう。公式エンディングノートWebアプリもそのまま使えます。'
+        });
+      }
+
+      if (a.capacity === 'no') {
+        tasks.push({
+          priority: 75,
+          urgent: false,
+          title: '判断能力があるうちの備え（任意後見・家族信託等）の比較',
+          body: '判断能力が低下すると自宅の売却や施設契約が難しくなります。任意後見（公証役場約17,200円から、監督人選任後に開始）や家族信託などの違いを比べ、早めに専門家と検討しましょう。'
+        });
+      }
+
+      if (a.digital === 'no') {
+        tasks.push({
+          priority: 70,
+          urgent: false,
+          title: 'デジタル遺品と有料サービスの整理',
+          body: 'スマホ画面ロック解除メモを封書で保管し、Apple「故人アカウント管理連絡先」やGoogle「アカウント無効化管理ツール」を設定します。不要なサブスクは生前に解約しましょう。'
+        });
+      }
+
+      if (a.will === 'no') {
+        tasks.push({
+          priority: 65,
+          urgent: false,
+          title: '遺言の方式（法務局保管の自筆証書・公正証書）の検討',
+          body: '自宅保管の自筆証書遺言は家庭裁判所の検認が必要ですが、法務局保管（手数料3,900円）や公正証書遺言は検認不要です。現行では本文の手書き・日付・署名・押印が必要です。'
+        });
+      }
+
+      if (a.acp === 'no') {
+        tasks.push({
+          priority: 60,
+          urgent: false,
+          title: '人生会議（ACP）とお墓・葬儀の希望の共有',
+          body: 'どんな時間があれば自分らしいか、延命治療の考え方や希望する供養の形を、家族や主治医と話し合って共有しておきましょう。菩提寺がある場合は葬儀形式を決める前に相談します。'
+        });
+      }
+
+      tasks.sort((x, y) => y.priority - x.priority);
+      const top3 = tasks.slice(0, 3);
+      if (top3.length === 0) {
+        top3.push({
+          priority: 10,
+          urgent: false,
+          title: '年1回の「誕生日見直し」を続けましょう',
+          body: '主要な備えが整っています。毎年誕生日に15分で、資産・連絡先・デジタル設定・法改正の施行状況を確認してください。'
+        });
+      }
+
+      $('diag-score-num').textContent = `${score} / 10`;
+      $('diag-summary-text').textContent =
+        score >= 8
+          ? '基礎的な備えがよく整っています。年1回の見直しと法改正の点検を続けましょう。'
+          : score >= 5
+            ? 'いくつか準備が進んでいます。下の優先タスク3つから順番に整えましょう。'
+            : 'これからの備えが大切です。まずは緊急の期限や連絡先から1つずつ進めましょう。';
+
+      const tasksEl = $('diag-tasks');
+      tasksEl.innerHTML = '';
+      top3.forEach((t, idx) => {
+        const div = document.createElement('div');
+        div.className = `task-card ${t.urgent ? 'urgent' : ''}`;
+        const badge = document.createElement('span');
+        badge.className = 'task-rank';
+        badge.textContent = `優先順位 ${idx + 1}`;
+        const h = document.createElement('div');
+        h.style.fontWeight = '700';
+        h.style.marginBottom = '4px';
+        h.textContent = t.title;
+        const p = document.createElement('p');
+        p.style.margin = '0';
+        p.style.fontSize = '0.96rem';
+        p.textContent = t.body;
+        div.appendChild(badge);
+        div.appendChild(h);
+        div.appendChild(p);
+        tasksEl.appendChild(div);
+      });
+
+      const alerts = [
+        '自筆証書遺言などの押印任意化（2027年6月頃まで未施行）：現在はこれまでどおり押印が必要です。',
+        '成年後見制度の「補助」への一元化（2028年12月頃まで未施行）：現在は後見・保佐・補助の3類型です。',
+        '身寄りのない高齢者等への新事業（2028年度予定・未開始）：現在はまだ申し込めません（また新事業でも身元保証人・医療行為同意・資金立て替えは対象外と整理されています）。',
+        '保管証書遺言（デジタル遺言）は2029年6月頃まで未施行のため、現在は利用できません。'
+      ];
+      if (a.housing === 'owned' || a.inheritReg === 'yes' || a.addrReg === 'no') {
+        alerts.unshift('過去分の不動産登記期限：相続登記は 2027年3月31日、住所・氏名変更登記は 2028年3月31日 が期限です。');
+      }
+      const alertsEl = $('diag-alerts');
+      alertsEl.innerHTML = '';
+      const ul = document.createElement('ul');
+      ul.style.margin = '0';
+      ul.style.paddingLeft = '22px';
+      alerts.forEach((msg) => {
+        const li = document.createElement('li');
+        li.textContent = msg;
+        li.style.marginBottom = '6px';
+        ul.appendChild(li);
+      });
+      alertsEl.appendChild(ul);
+
+      const winEl = $('diag-windows');
+      winEl.innerHTML = '';
+      ALL_WINDOWS.forEach((w) => {
+        const item = document.createElement('div');
+        item.className = 'window-item';
+        const st = document.createElement('strong');
+        st.textContent = w.title;
+        const sp = document.createElement('span');
+        sp.style.fontSize = '0.92rem';
+        sp.textContent = w.desc;
+        item.appendChild(st);
+        item.appendChild(sp);
+        winEl.appendChild(item);
+      });
+
+      $('diag-result-wrap').classList.remove('hidden');
+      $('diag-result-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    $('run-diag-btn').addEventListener('click', runDiagnosis);
+    $('print-diag-btn').addEventListener('click', () => window.print());
+
+    // タブ2：期限カレンダー
+    function parseYmd(str) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
+      if (!m) return null;
+      return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    }
+
+    function formatYmd(d) {
+      return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+    }
+
+    function addDays(base, days) {
+      const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + days);
+      return d;
+    }
+
+    function addMonths(base, months) {
+      const targetMonth = base.getMonth() + months;
+      const d = new Date(base.getFullYear(), targetMonth, 1);
+      const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      d.setDate(Math.min(base.getDate(), lastDay));
+      return d;
+    }
+
+    function renderCalendar() {
+      const base = parseYmd($('death-date').value);
+      const container = $('calendar-list');
+      container.innerHTML = '';
+
+      const stageTitles = {
+        1: '第1段階：今週（亡くなってから7日〜14日以内）',
+        2: '第2段階：3か月まで（遺言確認・財産と借金の調査・相続放棄の判断）',
+        3: '第3段階：4か月〜10か月・それ以降（税申告・請求・登記・年金）'
+      };
+
+      [1, 2, 3].forEach((stageNum) => {
+        const st = document.createElement('div');
+        st.className = 'stage-title';
+        st.textContent = stageTitles[stageNum];
+        container.appendChild(st);
+
+        DEADLINE_ITEMS.filter((x) => x.stage === stageNum).forEach((item) => {
+          const row = document.createElement('label');
+          const checked = Boolean(toolState.checks[item.id]);
+          row.className = `deadline-row ${checked ? 'done' : ''}`;
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = checked;
+          cb.addEventListener('change', () => {
+            toolState.checks[item.id] = cb.checked;
+            saveToolState(toolState);
+            row.classList.toggle('done', cb.checked);
+          });
+
+          const body = document.createElement('div');
+          body.style.flex = '1';
+
+          const top = document.createElement('div');
+          if (base) {
+            const due = item.type === 'days' ? addDays(base, item.offset) : addMonths(base, item.offset);
+            const dateBadge = document.createElement('span');
+            dateBadge.className = 'deadline-date';
+            dateBadge.textContent = `目安期限：${formatYmd(due)}`;
+            top.appendChild(dateBadge);
+          }
+
+          const limitBadge = document.createElement('span');
+          limitBadge.className = 'deadline-badge';
+          limitBadge.textContent = `${item.limitText} ／ 窓口：${item.office}`;
+          top.appendChild(limitBadge);
+
+          const title = document.createElement('div');
+          title.style.fontWeight = '700';
+          title.style.marginTop = '4px';
+          title.textContent = item.title;
+
+          const note = document.createElement('div');
+          note.style.fontSize = '0.92rem';
+          note.style.color = '#4b5563';
+          note.textContent = item.note;
+
+          body.appendChild(top);
+          body.appendChild(title);
+          body.appendChild(note);
+          row.appendChild(cb);
+          row.appendChild(body);
+          container.appendChild(row);
+        });
+      });
+    }
+
+    function initCalendar() {
+      if (!toolState.deathDate) {
+        const now = new Date();
+        toolState.deathDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      }
+      $('death-date').value = toolState.deathDate;
+      $('death-date').addEventListener('change', () => {
+        toolState.deathDate = $('death-date').value;
+        saveToolState(toolState);
+        renderCalendar();
+      });
+      $('set-today-btn').addEventListener('click', () => {
+        const now = new Date();
+        const ymd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        $('death-date').value = ymd;
+        toolState.deathDate = ymd;
+        saveToolState(toolState);
+        renderCalendar();
+      });
+      $('print-cal-btn').addEventListener('click', () => window.print());
+      renderCalendar();
+    }
+
+    // タブ3：目安シミュレーター
+    function fmtMan(num) {
+      return `${Math.round(num).toLocaleString('ja-JP')}万円`;
+    }
+
+    function makeSimRows(containerId, rows) {
+      const box = $(containerId);
+      box.innerHTML = '';
+      rows.forEach(([label, value]) => {
+        const row = document.createElement('div');
+        row.className = 'sim-result-row';
+        const l = document.createElement('span');
+        l.textContent = label;
+        const v = document.createElement('span');
+        v.className = 'sim-val';
+        v.textContent = value;
+        row.appendChild(l);
+        row.appendChild(v);
+        box.appendChild(row);
+      });
+    }
+
+    function updateSim1() {
+      const heirs = Math.max(1, Number($('sim1-heirs').value) || 1);
+      const estate = Math.max(0, Number($('sim1-estate').value) || 0);
+      const basicDeduction = 3000 + 600 * heirs;
+      const insExempt = 500 * heirs;
+      const taxable = Math.max(0, estate - basicDeduction);
+      makeSimRows('sim1-out', [
+        ['相続税の基礎控除（3,000万円＋600万円×人数）', fmtMan(basicDeduction)],
+        ['死亡保険金の非課税枠（500万円×人数・相続人受取）', fmtMan(insExempt)],
+        ['基礎控除を超える部分の目安', taxable > 0 ? `${fmtMan(taxable)}（税理士・税務署へ確認）` : '0万円（原則として相続税はかかりません）']
+      ]);
+    }
+
+    function updateSim2() {
+      const hasSpouse = $('sim2-spouse').value === 'yes';
+      const otherType = $('sim2-other-type').value;
+      const otherCountInput = $('sim2-other-count');
+      otherCountInput.disabled = otherType === 'none';
+      const k = otherType === 'none' ? 0 : Math.max(1, Number(otherCountInput.value) || 1);
+      const estate = Math.max(0, Number($('sim2-estate').value) || 0);
+
+      let spouseFrac = 0;
+      let otherTotalFrac = 0;
+      let spouseIryuFrac = 0;
+      let otherTotalIryuFrac = 0;
+      let spouseText = 'なし';
+      let otherText = 'なし';
+
+      if (hasSpouse && otherType === 'none') {
+        spouseFrac = 1;
+        spouseIryuFrac = 0.5;
+        spouseText = 'すべて（1分の1）';
+      } else if (hasSpouse && otherType === 'child') {
+        spouseFrac = 0.5;
+        otherTotalFrac = 0.5;
+        spouseIryuFrac = 0.25;
+        otherTotalIryuFrac = 0.25;
+        spouseText = '2分の1';
+        otherText = `全体で2分の1（1人あたり ${k * 2}分の1）`;
+      } else if (hasSpouse && otherType === 'parent') {
+        spouseFrac = 2 / 3;
+        otherTotalFrac = 1 / 3;
+        spouseIryuFrac = 1 / 3;
+        otherTotalIryuFrac = 1 / 6;
+        spouseText = '3分の2';
+        otherText = `全体で3分の1（1人あたり ${k * 3}分の1）`;
+      } else if (hasSpouse && otherType === 'sibling') {
+        spouseFrac = 0.75;
+        otherTotalFrac = 0.25;
+        spouseIryuFrac = 0.375;
+        otherTotalIryuFrac = 0;
+        spouseText = '4分の3';
+        otherText = `全体で4分の1（1人あたり ${k * 4}分の1）`;
+      } else if (!hasSpouse && otherType === 'child') {
+        otherTotalFrac = 1;
+        otherTotalIryuFrac = 0.5;
+        otherText = k === 1 ? 'すべて（1分の1）' : `全体で1分の1（1人あたり ${k}分の1）`;
+      } else if (!hasSpouse && otherType === 'parent') {
+        otherTotalFrac = 1;
+        otherTotalIryuFrac = 1 / 3;
+        otherText = k === 1 ? 'すべて（1分の1）' : `全体で1分の1（1人あたり ${k}分の1）`;
+      } else if (!hasSpouse && otherType === 'sibling') {
+        otherTotalFrac = 1;
+        otherTotalIryuFrac = 0;
+        otherText = k === 1 ? 'すべて（1分の1）' : `全体で1分の1（1人あたり ${k}分の1）`;
+      }
+
+      const rows = [];
+      if (hasSpouse) {
+        rows.push([`配偶者の法定相続分（${spouseText}）`, fmtMan(estate * spouseFrac)]);
+        rows.push(['配偶者の遺留分目安', fmtMan(estate * spouseIryuFrac)]);
+      }
+      if (otherType !== 'none') {
+        const labelMap = { child: '子', parent: '直系尊属', sibling: '兄弟姉妹' };
+        const name = labelMap[otherType];
+        rows.push([`${name}の法定相続分（1人あたり：${otherText}）`, fmtMan((estate * otherTotalFrac) / k)]);
+        rows.push([
+          `${name}1人あたりの遺留分目安`,
+          otherType === 'sibling' ? '0万円（兄弟姉妹と甥・姪には遺留分なし）' : fmtMan((estate * otherTotalIryuFrac) / k)
+        ]);
+      }
+      if (rows.length === 0) {
+        rows.push(['法定相続人', '該当者なし（特別縁故者や国庫帰属等）']);
+      }
+      makeSimRows('sim2-out', rows);
+    }
+
+    function updateSim3() {
+      const balance = Math.max(0, Number($('sim3-balance').value) || 0);
+      const share = Number($('sim3-share').value) || 0.5;
+      const calc = balance * (1 / 3) * share;
+      const capped = Math.min(150, calc);
+      makeSimRows('sim3-out', [
+        ['計算式（残高×3分の1×法定相続分）', fmtMan(calc)],
+        ['単独で仮払いを受けられる上限目安（1金融機関150万円上限）', fmtMan(capped)]
+      ]);
+    }
+
+    function updateSim4() {
+      const pension = Math.max(0, Number($('sim4-pension').value) || 0);
+      const cost = Math.max(0, Number($('sim4-cost').value) || 0);
+      const years = Math.max(1, Number($('sim4-years').value) || 1);
+      const monthlyShort = Math.max(0, cost - pension);
+      const totalShort = monthlyShort * 12 * years;
+      makeSimRows('sim4-out', [
+        ['毎月の不足額目安', monthlyShort > 0 ? `${fmtMan(monthlyShort)}／月` : '0万円（年金等でまかなえる目安）'],
+        [`${years}年間の不足額合計目安（医療費・予備費は別途）`, fmtMan(totalShort)]
+      ]);
+    }
+
+    function initSimulators() {
+      ['sim1-heirs', 'sim1-estate'].forEach((id) => $(id).addEventListener('input', updateSim1));
+      ['sim2-spouse', 'sim2-other-type', 'sim2-other-count', 'sim2-estate'].forEach((id) => {
+        $(id).addEventListener('input', updateSim2);
+        $(id).addEventListener('change', updateSim2);
+      });
+      ['sim3-balance', 'sim3-share'].forEach((id) => {
+        $(id).addEventListener('input', updateSim3);
+        $(id).addEventListener('change', updateSim3);
+      });
+      ['sim4-pension', 'sim4-cost', 'sim4-years'].forEach((id) => $(id).addEventListener('input', updateSim4));
+
+      updateSim1();
+      updateSim2();
+      updateSim3();
+      updateSim4();
+    }
+
+    initCalendar();
+    initSimulators();
+  </script>
+</body>
+</html>
